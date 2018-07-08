@@ -41,7 +41,7 @@
 |:----    |:---|:----- |-----   |
 |symbol |是  |string |交易币种，如btcusdt，ethbtc   |
 |side |是  |string |交易方向，如buy，sell   |
-|type |是  |string |订单类型，如limit，market   |
+|type |是  |string |订单类型，如limit，market，暂时仅支持限价单，市价单后续会发布   |
 |price |是  |string |下单价格   |
 |amount |是  |string |下单数量   |
 
@@ -63,7 +63,6 @@
 |data|String|订单ID|
 
  **备注** 
-- 市价下单不需要传price
 - 更多返回错误代码请看首页的错误代码描述
 
 # 查询订单列表
