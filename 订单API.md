@@ -30,7 +30,7 @@
 - 此 API 用于创建新的订单。
 
 **请求URL：** 
-- ` http://xx.com/api/v1/orders `
+- ` http://api.bi.top/v1/orders `
   
 **请求方式：**
 - POST 
@@ -41,7 +41,7 @@
 |:----    |:---|:----- |-----   |
 |symbol |是  |string |交易币种，如btcusdt，ethbtc   |
 |side |是  |string |交易方向，如buy，sell   |
-|type |是  |string |订单类型，如limit，market，暂时仅支持限价单，市价单后续会发布   |
+|type |是  |string |订单类型，如limit，market，暂时仅支持限价单，市价单后续会发布  |
 |price |是  |string |下单价格   |
 |amount |是  |string |下单数量   |
 
@@ -49,7 +49,7 @@
 
  ``` 
  { 
-     "exeStatus" : "1", 
+     "status" : "0", 
      "data" : "B180628214433836336014" 
  } 
 
@@ -59,11 +59,8 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----                           |
-|exeStatus |String   |执行结果（1：操作成功；0：操作失败，操作失败时会有errorCode）  |
+|status |String   |执行结果（0：操作成功；1：操作失败，操作失败时会有errorCode）  |
 |data|String|订单ID|
-
- **备注** 
-- 更多返回错误代码请看首页的错误代码描述
 
 # 查询订单列表
 **简要描述：** 
@@ -71,7 +68,7 @@
 - 此API用于查询订单列表。
 
 **请求URL：** 
-- ` http://xx.com/api/v1/orders `
+- ` http://api.bi.top/v1/orders `
   
 **请求方式：**
 - GET 
@@ -86,12 +83,14 @@
 |after |否  |string |查询某个页码之后的订单|
 |limit |否  |string |每页的订单数量，默认为 20 条，最大支持到100条|
 
-**注意before和after只能有1个时间戳**
+**注意
+1、before和after只能有1个时间戳；
+2、states可以传多值，中间用逗号分隔，如states=submitted,canceled；**
 
  **返回示例**
 
  ``` {
-	"exeStatus": "1",
+	"status": "1",
 	"data": [{
 		"amount": "1.00000000",
 		"created_at": "1528422687000",
@@ -165,7 +164,7 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----                           |
-|exeStatus |String   |执行结果（1：操作成功；0：操作失败，操作失败时会有errorCode）  |
+|status |String   |执行结果（0：操作成功；1：操作失败，操作失败时会有errorCode）  |
 |data |list|订单列表数据封装|
 |created_at |long   |创建时间|
 |amount|String|下单数量|
@@ -180,17 +179,13 @@
 |symbol|String|交易对|
 |type|String|交易类型|
 
- **备注** 
-
-- 更多返回错误代码请看首页的错误代码描述
-
 # 获取指定订单
 **简要描述：** 
 
 - 此API用于获取指定订单。
 
 **请求URL：** 
-- ` http://xx.com/api/v1/orders/{order_id} `
+- ` http://api.bi.top/v1/orders/{order_id} `
   
 **请求方式：**
 - GET 
@@ -205,7 +200,7 @@
 
  ``` 
  { 
-     "exeStatus" : "1", 
+     "status" : "0", 
      "data" : { 
           "amount" : "1.00000000", 
           "created_at" : "1528422687000", 
@@ -224,13 +219,11 @@
 
  ```
 
-
-
  **返回参数说明** 
 
 |参数名|类型|说明|
 |:-----  |:-----|-----                           |
-|exeStatus |String   |执行结果（1：操作成功；0：操作失败，操作失败时会有errorCode）  |
+|status |String   |执行结果（0：操作成功；1：操作失败，操作失败时会有errorCode）  |
 |data |list|订单列表数据封装|
 |created_at |long   |创建时间|
 |amount|String|下单数量|
@@ -245,17 +238,13 @@
 |symbol|String|交易对|
 |type|String|交易类型|
 
- **备注** 
-
-- 更多返回错误代码请看首页的错误代码描述
-
 # 申请撤销订单
 **简要描述：** 
 
 - 此API用于申请撤销订单。
 
 **请求URL：** 
-- ` http://xx.com/api/v1/orders/{order_id}/submit-cancel `
+- ` http://api.bi.top/v1/orders/{order_id}/submit-cancel `
   
 **请求方式：**
 - POST 
@@ -270,7 +259,7 @@
  
  ``` 
  { 
-     "exeStatus" : "1", 
+     "status" : "0", 
      "msg" : "B180608095127029911718", 
      "data" : "true" 
  } 
@@ -280,13 +269,9 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----                           |
-|exeStatus |String   |执行结果（1：操作成功；0：操作失败，操作失败时会有errorCode）  |
+|status |String   |执行结果（0：操作成功；1：操作失败，操作失败时会有errorCode）  |
 |msg|String|撤单ID|
 |data|String|true:撤单成功；false:撤单失败|
-
- **备注** 
-
-- 更多返回错误代码请看首页的错误代码描述
 
 # 查询指定订单的成交记录
 **简要描述：** 
@@ -294,7 +279,7 @@
 - 此API用于查询指定订单的成交记录。
 
 **请求URL：** 
-- ` http://xx.com/api/v1/orders/{order_id}/match-results `
+- ` http://api.bi.top/v1/orders/{order_id}/match-results `
   
 **请求方式：**
 - GET 
@@ -309,7 +294,7 @@
  
  ``` 
 {
-	"exeStatus": "1",
+	"status": "0",
 	"data": [{
 		"side": "buy",
 		"price": "0.91110000",
@@ -332,7 +317,7 @@
 
 |参数名|类型|说明|
 |:-----  |:-----|-----                           |
-|exeStatus |String   |执行结果（1：操作成功；0：操作失败，操作失败时会有errorCode）  |
+|status |String   |执行结果（0：操作成功；1：操作失败，操作失败时会有errorCode）  |
 |data|list|成交记录封装|
 |side|String|交易方向|
 |price|String|成交价|
@@ -340,7 +325,3 @@
 |type|String|交易类型|
 |filled_amount|String|成交量|
 |fill_fees|String|成交手续费|
-
- **备注** 
-
-- 更多返回错误代码请看首页的错误代码描述
