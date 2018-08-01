@@ -30,7 +30,7 @@
 - 此 API 用于创建新的订单。
 
 **请求URL：** 
-- ` http://api.bi.top/v1/orders `
+- ` https://api.bi.top/v1/orders `
   
 **请求方式：**
 - POST 
@@ -68,7 +68,7 @@
 - 此API用于查询订单列表。
 
 **请求URL：** 
-- ` http://api.bi.top/v1/orders `
+- ` https://api.bi.top/v1/orders `
   
 **请求方式：**
 - GET 
@@ -185,7 +185,7 @@
 - 此API用于获取指定订单。
 
 **请求URL：** 
-- ` http://api.bi.top/v1/orders/{order_id} `
+- ` https://api.bi.top/v1/orders/{order_id} `
   
 **请求方式：**
 - GET 
@@ -244,7 +244,7 @@
 - 此API用于申请撤销订单。
 
 **请求URL：** 
-- ` http://api.bi.top/v1/orders/{order_id}/submit-cancel `
+- ` https://api.bi.top/v1/orders/{order_id}/submit-cancel `
   
 **请求方式：**
 - POST 
@@ -279,7 +279,7 @@
 - 此API用于查询指定订单的成交记录。
 
 **请求URL：** 
-- ` http://api.bi.top/v1/orders/{order_id}/match-results `
+- ` https://api.bi.top/v1/orders/{order_id}/match-results `
   
 **请求方式：**
 - GET 
