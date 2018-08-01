@@ -1,5 +1,5 @@
 # 认证
-Bi.top 使用 ID 和 Access Key 进行验证，请访问 个人中心[https://www.bi.top/#/api] ，并注册成为开发者，获取 ID 和 Access Key。
+Bi.top 使用 ID 和 Access Key 进行验证，请访问 [个人中心](https://www.bi.top/#/api) ，并注册成为开发者，获取 ID 和 Access Key。
 
 Bi.top [www.bi.top](https://www.bi.top "www.bi.top") 的 API 请求，除公开的 API 外都需要携带 Access Key 以及签名。
 
